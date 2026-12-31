@@ -744,6 +744,101 @@ footer p {
         grid-template-rows: auto;
     }
 }
+  
+/* SDG 4: shared container style with course information */
+.hero-copy .meta.sdg {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 0;
+}
+
+.sdgmark {
+    background: #eae2f6;
+    color: #6353a5;
+    min-width: 48px;
+    padding: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.sdg-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: .6px;
+    font-weight: 750;
+    color: #8068bb;
+}
+
+.sdg strong {
+    display: block;
+    color: #6353a5;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+
+/* Design tokens */
+:root {
+    --ink: #28243d;
+    --muted: #605c73;
+    --accent: #6650a4;
+    --line: #e4ddef;
+    --surface: #ffffff;
+    --shadow: 0 12px 32px rgba(65, 43, 105, .07);
+}
+/* Modern academic styling */
+body { color: var(--ink); background: #faf9fd; }
+p { color: var(--muted); }
+header { background: #ffffffed; border-color: var(--line); }
+.navwrap { min-height: 76px; }
+nav a { padding: 7px 10px; border-radius: 9px; }
+nav a:hover, nav a[aria-current="location"] { background: #eee8f8; color: var(--accent); }
+nav { gap: 8px; }
+.hero { background: radial-gradient(ellipse at 90% 15%, #e5d9f6, transparent 55%), linear-gradient(135deg, #faf8ff, #f1ebfa); padding: 84px 24px; }
+.hero-grid { gap: 48px; }
+.hero-copy h1 { font-size: clamp(34px, 4.3vw, 56px); line-height: 1.12; letter-spacing: -1.9px; }
+.hero-copy h1 .accent { display: block; }
+.hero-copy .intro { font-size: 16px; line-height: 1.8; }
+.pill { background: #eee8f8; border-color: #e1d7f0; color: var(--accent); letter-spacing: .3px; }
+.meta, .panel, .card { border-color: var(--line); box-shadow: var(--shadow); }
+.hero-copy .meta { border-radius: 16px; padding: 17px 20px; }
+.hero-copy .meta.sdg { align-items: center; }
+.student-card { position: relative; overflow: hidden; padding: 30px; border-radius: 24px; background: white; }
+.student-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg, #7055b2, #c2a9e4); }
+.student-head { padding-bottom: 18px; }
+.student-head h2 { font-size: 24px; }
+.student-details dt { color: #777087; font-size: 11px; letter-spacing: 1px; }
+.student-details dd { font-size: 16px; color: var(--ink); }
+section { padding: 76px 24px; }
+.heading { margin-bottom: 36px; }
+.heading h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.8px; }
+.heading::before { content: ''; display: block; width: 34px; height: 4px; border-radius: 8px; background: #927ac9; margin: 0 auto 16px; }
+.card { border-radius: 22px; background: white; }
+#labs .card, #projects .card { gap: 15px; padding: 24px; }
+.card h3 { font-size: 20px; letter-spacing: -.35px; }
+.card > p { font-size: 14px; }
+.video { border-radius: 13px; background: #332b48; }
+.reflection, .problem { background: #f6f2fb; border-color: #e8dff3; border-radius: 13px; padding: 16px; }
+.reflection h4, .problem h4 { letter-spacing: .7px; }
+.button { border-radius: 11px; padding: 12px 16px; }
+.button:not([aria-disabled="true"]):hover { background: #e6dcf5; }
+.sectiontint { background: linear-gradient(120deg, #f1ecf9, #faf8fd); }
+.chip { border-radius: 12px; padding: 11px 18px; }
+#reflection .panel, #resources .panel { padding: 32px; }
+footer { border-top: 1px solid var(--line); }
+@media (max-width: 850px) {
+    .hero { padding: 48px 18px; }
+    .hero-grid { gap: 28px; }
+    .student-card { padding: 24px; }
+}
+@media (max-width: 760px) {
+    section { padding: 48px 18px; }
+    #labs .card, #projects .card { padding: 20px; }
+    #reflection .panel, #resources .panel { padding: 22px; }
+    .hero-copy .meta { padding: 14px; }
+}
   </style>
  </head>
  <body>
@@ -813,11 +908,17 @@ footer p {
         TM2213
        </span>
       </div>
-      <div class="panel sdg">
+      <div class="meta sdg">
        <div class="sdgmark">
-        SDG 4
+        <svg fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="30">
+         <path d="m2 10 10-5 10 5-10 5-10-5zM6 12v5c4 3 8 3 12 0v-5M22 10v6">
+         </path>
+        </svg>
        </div>
        <div>
+        <span class="sdg-label">
+         SUSTAINABLE DEVELOPMENT GOAL 04
+        </span>
         <strong>
          Quality Education
         </strong>
@@ -1071,7 +1172,7 @@ footer p {
      </div>
      <div class="grid">
       <article class="card">
-       <span class="pill" style="align-self:flex-start">
+       <span class="pill">
         Project 1
        </span>
        <h3>
@@ -1108,7 +1209,7 @@ footer p {
        </a>
       </article>
       <article class="card">
-       <span class="pill" style="align-self:flex-start">
+       <span class="pill">
         Project 2
        </span>
        <h3>
@@ -1342,6 +1443,19 @@ window.addEventListener('resize', alignBoxes);
 window.addEventListener('load', alignBoxes);
 if (document.fonts) document.fonts.ready.then(alignBoxes);
 alignBoxes();
+
+// Highlight the section currently in view.
+const sectionLinks = [...nav.querySelectorAll('a')];
+function updateNavigation() {
+    const sections = [...document.querySelectorAll('main > section')];
+    const current = sections.filter(section => section.getBoundingClientRect().top <= 150).pop() || sections[0];
+    sectionLinks.forEach(link => {
+        if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+    });
+}
+window.addEventListener('scroll', updateNavigation, { passive: true });
+updateNavigation();
   </script>
  </body>
 </html>
