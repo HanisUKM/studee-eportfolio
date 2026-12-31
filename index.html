@@ -1,1461 +1,1647 @@
 <!DOCTYPE html>
 <html lang="en">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <title>
-   TM2213 Mobile Application Programming | Studee e-Portfolio
-  </title>
-  <style>
-   * {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 85px;
-}
-
-body {
-    margin: 0;
-    font-family: Inter,system-ui,sans-serif;
-    color: #283047;
-    background: #f8f7fc;
-    line-height: 1.65;
-}
-
-a {
-    color: #6353a5;
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: #ffffffed;
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid #ded7ef;
-    box-shadow: 0 2px 10px #6353a509;
-}
-
-.navwrap {
-    max-width: 1200px;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 24px;
-    gap: 16px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-weight: 800;
-    color: #6353a5;
-    font-size: 18px;
-}
-
-.icon {
-    display: inline-grid;
-    place-items: center;
-    background: linear-gradient(135deg,#6353a5,#927ac9);
-    color: white;
-    border-radius: 15px;
-    width: 44px;
-    height: 44px;
-    flex: none;
-    box-shadow: 0 5px 12px #6353a526;
-}
-
-.icon svg {
-    width: 23px;
-    height: 23px;
-}
-
-nav {
-    display: flex;
-    gap: 24px;
-    font-size: 14px;
-    font-weight: 650;
-}
-
-nav a {
-    color: #41465b;
-}
-
-#menu {
-    display: none;
-}
-
-section {
-    padding: 76px 24px;
-    border-bottom: 1px solid #e3ddf0;
-}
-
-.wrap {
-    max-width: 1160px;
-    margin: auto;
-}
-
-.narrow {
-    max-width: 880px;
-    margin: auto;
-}
-
-.hero {
-    text-align: center;
-    padding: 85px 24px;
-    background: radial-gradient(ellipse at 80% 0%,#e8e0fa,transparent 55%),radial-gradient(ellipse at 0% 70%,#f0e9fb,transparent 55%);
-}
-
-h1,h2,h3,h4,p {
-    margin-top: 0;
-}
-
-h1 {
-    font-size: clamp(32px,5vw,50px);
-    line-height: 1.18;
-    letter-spacing: -1.6px;
-    margin: 22px 0;
-}
-
-h2 {
-    font-size: 30px;
-    line-height: 1.3;
-    letter-spacing: -.6px;
-    margin-bottom: 12px;
-}
-
-h3 {
-    font-size: 21px;
-    line-height: 1.35;
-    margin: 12px 0;
-}
-
-p {
-    color: #535b70;
-    margin-bottom: 16px;
-}
-
-.accent {
-    color: #6353a5;
-}
-
-.pill {
-    display: inline-block;
-    background: #eee8fa;
-    border: 1px solid #d9cdef;
-    border-radius: 99px;
-    padding: 5px 14px;
-    color: #594591;
-    font-size: 12px;
-    font-weight: 800;
-}
-
-.meta {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px 28px;
-    background: white;
-    border: 1px solid #ded7ef;
-    border-radius: 18px;
-    padding: 15px;
-    margin: 25px 0;
-    box-shadow: 0 5px 18px #6353a50c;
-    font-size: 14px;
-}
-
-.intro {
-    font-size: 17px;
-}
-
-.panel,.card {
-    background: white;
-    border: 1px solid #ded7ef;
-    border-radius: 26px;
-    padding: 26px;
-    box-shadow: 0 8px 24px #6353a50a;
-}
-
-.sdg {
-    text-align: left;
-    margin-top: 18px;
-    display: flex;
-    gap: 16px;
-    align-items: center;
-}
-
-.sdgmark {
-    background: #c5192d;
-    color: white;
-    border-radius: 13px;
-    padding: 14px;
-    font-weight: 800;
-    min-width: 76px;
-    text-align: center;
-}
-
-.sdg p {
-    margin: 0;
-}
-
-.heading {
-    text-align: center;
-    max-width: 680px;
-    margin: 0 auto 42px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 26px;
-}
-
-.card {
-    display: flex;
-    flex-direction: column;
-    transition: box-shadow .2s,border-color .2s;
-}
-
-.card:hover {
-    border-color: #b8a6df;
-    box-shadow: 0 12px 28px #6353a515;
-}
-
-.topline {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
-
-.small {
-    font-size: 12px;
-    color: #666d80;
-    font-weight: 650;
-}
-
-.video {
-    aspect-ratio: 16/9;
-    border-radius: 17px;
-    background: #29243b;
-    overflow: hidden;
-    position: relative;
-    margin: 12px 0 22px;
-    display: grid;
-    place-items: center;
-}
-
-.video iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    position: absolute;
-    inset: 0;
-}
-
-.placeholder {
-    color: #e6dff5;
-    text-align: center;
-    font-size: 13px;
-    padding: 15px;
-}
-
-.play {
-    display: block;
-    font-size: 28px;
-    margin-bottom: 5px;
-}
-
-.reflection,.problem {
-    background: #f6f2fc;
-    border: 1px solid #e2d8f2;
-    border-radius: 16px;
-    padding: 16px;
-    margin-top: auto;
-}
-
-.reflection h4,.problem h4 {
-    font-size: 12px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: #6353a5;
-    margin: 0 0 6px;
-    border-left: 4px solid #8068bb;
-    padding-left: 9px;
-}
-
-.reflection p,.problem p {
-    font-size: 14px;
-    margin: 0;
-}
-
-.problem {
-    margin: 0 0 8px;
-}
-
-.button {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg,#6353a5,#8068bb);
-    color: white;
-    padding: 11px 18px;
-    border-radius: 14px;
-    font-size: 14px;
-    font-weight: 750;
-    margin-top: 18px;
-}
-
-.button[aria-disabled=true] {
-    opacity: .65;
-    cursor: not-allowed;
-}
-
-.sectionwhite {
-    background: #ffffffb0;
-}
-
-.sectiontint {
-    background: #f0ebf9;
-}
-
-.titleline {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 22px;
-}
-
-.titleline h2 {
-    margin: 0;
-    font-size: 25px;
-}
-
-.chips {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-}
-
-.chip {
-    background: white;
-    border: 1px solid #ded7ef;
-    padding: 10px 17px;
-    border-radius: 15px;
-    font-weight: 650;
-    font-size: 14px;
-    box-shadow: 0 3px 8px #6353a509;
-}
-
-.chip:before {
-    content: "✓";
-    color: #8068bb;
-    margin-right: 8px;
-}
-
-footer {
-    text-align: center;
-    padding: 22px;
-    background: linear-gradient(90deg,#e9e1f7,#f3eefb,#e9e1f7);
-    font-size: 13px;
-    font-weight: 650;
-}
-
-footer p {
-    margin: 0;
-}
-
-a:focus-visible,button:focus-visible {
-    outline: 3px solid #927ac9;
-    outline-offset: 4px;
-}
-
-@media (max-width:760px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    section {
-        padding: 48px 18px;
-    }
-
-    .hero {
-        padding: 55px 18px;
-    }
-
-    .navwrap {
-        padding: 10px 16px;
-        flex-wrap: wrap;
-    }
-
-    #menu {
-        display: block;
-        background: white;
-        border: 1px solid #ded7ef;
-        border-radius: 10px;
-        padding: 8px 12px;
-        color: #6353a5;
-        font-size: 20px;
-    }
-
-    nav {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        gap: 12px;
-        padding: 10px;
-    }
-
-    nav.open {
-        display: flex;
-    }
-
-    .panel,.card {
-        padding: 20px;
-    }
-
-    .sdg {
-        align-items: flex-start;
-    }
-
-    .brand {
-        font-size: 16px;
-    }
-}
-
-/* Studee gradient theme and layout refinements */
-
-a,a:hover,a:focus,a:active {
-    text-decoration: none;
-}
-
-nav a:hover,#resources a:hover {
-    color: #927ac9;
-}
-
-#resources a {
-    font-weight: 700;
-    transition: color .2s;
-}
-
-.brand,h1 .accent {
-    background: linear-gradient(100deg,#594591 5%,#8068bb 55%,#a18bd2 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.brand .icon {
-    color: white;
-}
-
-.hero {
-    background: radial-gradient(ellipse at 80% 0%,#ded2f5,transparent 60%),radial-gradient(ellipse at 0% 70%,#e9dff8,transparent 60%),linear-gradient(120deg,#f8f7fc,#f2ecfb);
-}
-
-.sectiontint {
-    background: linear-gradient(115deg,#f1ebfa,#f8f5fd,#eee7f8);
-}
-
-.problem {
-    background: linear-gradient(110deg,#f1ebfa,#fff,#f4effc);
-}
-
-.reflection {
-    background: linear-gradient(120deg,#f4effb,#faf8fd);
-}
-
-.icon {
-    background: linear-gradient(135deg,#6353a5,#a18bd2);
-}
-
-#labs .grid {
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 24px;
-}
-
-#labs .card {
-    padding: 22px;
-}
-
-.button {
-    display: flex;
-    width: 100%;
-    background: #f3eefb;
-    color: #6353a5;
-    border: 1px solid #cdbde9;
-    border-radius: 12px;
-    padding: 10px 16px;
-    font-size: 13px;
-    box-shadow: 0 2px 5px #6353a510;
-    transition: background .2s,border-color .2s;
-}
-
-.button:hover {
-    background: #e9dff8;
-    border-color: #a18bd2;
-}
-
-.button[aria-disabled=true] {
-    opacity: 1;
-    cursor: not-allowed;
-}
-
-footer {
-    background: linear-gradient(90deg,#e5daf6,#f2eafa,#e5daf6);
-    padding: 18px 12px;
-}
-
-footer p {
-    white-space: nowrap;
-    font-size: clamp(9px,2.5vw,13px);
-}
-
-@media (max-width:1000px) {
-    #labs .grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-    }
-}
-
-@media (max-width:640px) {
-    #labs .grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Home layout */
-
-.hero {
-    padding: 64px 24px 76px;
-    text-align: left;
-}
-
-.hero-grid {
-    max-width: 1160px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
-    gap: 64px;
-    align-items: center;
-}
-
-.hero-copy h1 {
-    font-size: clamp(40px,5.4vw,76px);
-    line-height: 1.12;
-    letter-spacing: -2px;
-    margin: 24px 0;
-}
-
-.hero-copy .intro {
-    font-size: 18px;
-    line-height: 1.8;
-}
-
-.student-card {
-    padding: 28px;
-    box-shadow: 0 14px 40px #6353a512;
-}
-
-.student-card h2 {
-    font-size: 23px;
-    color: #6353a5;
-    margin-bottom: 18px;
-}
-
-.student-details {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 18px;
-    margin: 0;
-}
-
-.student-details div {
-    border-bottom: 1px solid #e3ddf0;
-    padding: 11px 0;
-    min-width: 0;
-}
-
-.student-details div:nth-child(1),.student-details div:nth-child(3),.student-details div:nth-child(4) {
-    grid-column: 1/-1;
-}
-
-.student-details dt {
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: .7px;
-    text-transform: uppercase;
-    color: #666d80;
-}
-
-.student-details dd {
-    margin: 4px 0 0;
-    font-size: 14px;
-    font-weight: 700;
-    overflow-wrap: anywhere;
-}
-
-@media (max-width:850px) {
-    .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .hero-copy h1 {
-        font-size: clamp(36px,8vw,58px);
-    }
-
-    .hero {
-        padding: 48px 18px;
-    }
-
-    .student-card {
-        padding: 22px;
-    }
-}
-
-@media (max-width:380px) {
-    .student-details {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Student profile */
-
-.hero-grid {
-    grid-template-columns: minmax(0,1.5fr) minmax(0,1fr);
-    gap: 48px;
-}
-
-.hero-copy h1 {
-    font-size: clamp(32px,4vw,50px);
-    letter-spacing: -1.6px;
-}
-
-.hero-copy .meta {
-    justify-content: flex-start;
-}
-
-.student-head {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding-bottom: 22px;
-    border-bottom: 1px solid #e3ddf0;
-}
-
-.student-head h2 {
-    margin: 0 0 4px;
-    font-size: 21px;
-}
-
-.student-head p {
-    margin: 0;
-    font-size: 13px;
-}
-
-.student-details {
-    display: block;
-}
-
-.student-details div {
-    padding: 15px 0;
-}
-
-.student-details div:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-}
-
-.student-details dd {
-    font-size: 15px;
-}
-
-@media (max-width:850px) {
-    .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .hero-copy h1 {
-        font-size: clamp(32px,7vw,50px);
-    }
-}
-
-/* Aligned card rows: shared tracks keep headings, videos and text boxes aligned. */
-
-.student-head {
-    padding-bottom: 16px;
-}
-
-#labs .card, #projects .card {
-    display: grid;
-    grid-template-rows: subgrid;
-    gap: 12px;
-}
-
-#labs .card {
-    grid-row: span 5;
-}
-
-#projects .card {
-    grid-row: span 6;
-}
-
-#labs .card > *, #projects .card > * {
-    margin: 0;
-    min-width: 0;
-}
-
-#labs .card .reflection, #projects .card .reflection, #projects .card .problem {
-    min-height: var(--box-height, 0px);
-    height: 100%;
-}
-
-#labs .card .video, #projects .card .video {
-    align-self: start;
-    width: 100%;
-}
-
-#projects .card > .pill {
-    justify-self: start;
-    align-self: center;
-}
-
-@media (max-width: 760px) {
-    #projects .card {
-        grid-row: auto;
-        grid-template-rows: auto;
-    }
-}
-
-@media (max-width: 640px) {
-    #labs .card {
-        grid-row: auto;
-        grid-template-rows: auto;
-    }
-}
-  
-/* SDG 4: shared container style with course information */
-.hero-copy .meta.sdg {
-    flex-wrap: nowrap;
-    align-items: flex-start;
-    gap: 16px;
-    margin: 0;
-}
-
-.sdgmark {
-    background: #eae2f6;
-    color: #6353a5;
-    min-width: 48px;
-    padding: 10px;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-}
-
-.sdg-label {
-    display: block;
-    font-size: 10px;
-    letter-spacing: .6px;
-    font-weight: 750;
-    color: #8068bb;
-}
-
-.sdg strong {
-    display: block;
-    color: #6353a5;
-    font-size: 18px;
-    margin-bottom: 5px;
-}
-
-
-/* Design tokens */
-:root {
-    --ink: #28243d;
-    --muted: #605c73;
-    --accent: #6650a4;
-    --line: #e4ddef;
-    --surface: #ffffff;
-    --shadow: 0 12px 32px rgba(65, 43, 105, .07);
-}
-/* Modern academic styling */
-body { color: var(--ink); background: #faf9fd; }
-p { color: var(--muted); }
-header { background: #ffffffed; border-color: var(--line); }
-.navwrap { min-height: 76px; }
-nav a { padding: 7px 10px; border-radius: 9px; }
-nav a:hover, nav a[aria-current="location"] { background: #eee8f8; color: var(--accent); }
-nav { gap: 8px; }
-.hero { background: radial-gradient(ellipse at 90% 15%, #e5d9f6, transparent 55%), linear-gradient(135deg, #faf8ff, #f1ebfa); padding: 84px 24px; }
-.hero-grid { gap: 48px; }
-.hero-copy h1 { font-size: clamp(34px, 4.3vw, 56px); line-height: 1.12; letter-spacing: -1.9px; }
-.hero-copy h1 .accent { display: block; }
-.hero-copy .intro { font-size: 16px; line-height: 1.8; }
-.pill { background: #eee8f8; border-color: #e1d7f0; color: var(--accent); letter-spacing: .3px; }
-.meta, .panel, .card { border-color: var(--line); box-shadow: var(--shadow); }
-.hero-copy .meta { border-radius: 16px; padding: 17px 20px; }
-.hero-copy .meta.sdg { align-items: center; }
-.student-card { position: relative; overflow: hidden; padding: 30px; border-radius: 24px; background: white; }
-.student-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg, #7055b2, #c2a9e4); }
-.student-head { padding-bottom: 18px; }
-.student-head h2 { font-size: 24px; }
-.student-details dt { color: #777087; font-size: 11px; letter-spacing: 1px; }
-.student-details dd { font-size: 16px; color: var(--ink); }
-section { padding: 76px 24px; }
-.heading { margin-bottom: 36px; }
-.heading h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -.8px; }
-.heading::before { content: ''; display: block; width: 34px; height: 4px; border-radius: 8px; background: #927ac9; margin: 0 auto 16px; }
-.card { border-radius: 22px; background: white; }
-#labs .card, #projects .card { gap: 15px; padding: 24px; }
-.card h3 { font-size: 20px; letter-spacing: -.35px; }
-.card > p { font-size: 14px; }
-.video { border-radius: 13px; background: #332b48; }
-.reflection, .problem { background: #f6f2fb; border-color: #e8dff3; border-radius: 13px; padding: 16px; }
-.reflection h4, .problem h4 { letter-spacing: .7px; }
-.button { border-radius: 11px; padding: 12px 16px; }
-.button:not([aria-disabled="true"]):hover { background: #e6dcf5; }
-.sectiontint { background: linear-gradient(120deg, #f1ecf9, #faf8fd); }
-.chip { border-radius: 12px; padding: 11px 18px; }
-#reflection .panel, #resources .panel { padding: 32px; }
-footer { border-top: 1px solid var(--line); }
-@media (max-width: 850px) {
-    .hero { padding: 48px 18px; }
-    .hero-grid { gap: 28px; }
-    .student-card { padding: 24px; }
-}
-@media (max-width: 760px) {
-    section { padding: 48px 18px; }
-    #labs .card, #projects .card { padding: 20px; }
-    #reflection .panel, #resources .panel { padding: 22px; }
-    .hero-copy .meta { padding: 14px; }
-}
-  </style>
- </head>
- <body>
-  <header>
-   <div class="navwrap">
-    <a class="brand" href="#home">
-     <span aria-hidden="true" class="icon">
-      <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-       <path d="M3 5c4-1 7 0 9 2v14c-2-2-5-3-9-2zM21 5c-4-1-7 0-9 2v14c2-2 5-3 9-2z">
-       </path>
-      </svg>
-     </span>
-     TM2213 e-Portfolio
-    </a>
-    <button aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" id="menu">
-     ☰
-    </button>
-    <nav aria-label="Main navigation" id="nav">
-     <a href="#home">
-      Home
-     </a>
-     <a href="#labs">
-      Labs
-     </a>
-     <a href="#projects">
-      Projects
-     </a>
-     <a href="#reflection">
-      Reflection
-     </a>
-     <a href="#skills">
-      Skills
-     </a>
-     <a href="#resources">
-      Resources
-     </a>
-    </nav>
-   </div>
-  </header>
-  <main>
-   <section class="hero" id="home">
-    <div class="hero-grid">
-     <div class="hero-copy">
-      <span class="pill">
-       Mobile Application Programming Portfolio
-      </span>
-      <h1>
-       TM2213
-       <span class="accent">
-        Mobile Application Programming
-       </span>
-      </h1>
-      <p class="intro">
-       Welcome to my e-Portfolio. This space documents my learning journey in Android development through laboratory activities and the development of Studee, an application designed to help students organize their academic lives.
-      </p>
-      <div class="meta">
-       <span>
-        <b class="accent">
-         Instructor:
-        </b>
-        Dr. Rimaniza Zainal Abidin
-       </span>
-       <span>
-        <b class="accent">
-         Course Code:
-        </b>
-        TM2213
-       </span>
-      </div>
-      <div class="meta sdg">
-       <div class="sdgmark">
-        <svg fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="30">
-         <path d="m2 10 10-5 10 5-10 5-10-5zM6 12v5c4 3 8 3 12 0v-5M22 10v6">
-         </path>
-        </svg>
-       </div>
-       <div>
-        <span class="sdg-label">
-         SUSTAINABLE DEVELOPMENT GOAL 04
-        </span>
-        <strong>
-         Quality Education
-        </strong>
-        <p>
-         Studee supports quality education by helping students manage academic responsibilities and develop more organized study habits.
-        </p>
-       </div>
-      </div>
-     </div>
-     <aside aria-label="Student profile" class="panel student-card">
-      <div class="student-head">
-       <div>
-        <h2>
-         Student Profile
-        </h2>
-        <p>
-         UKM · 2026
-        </p>
-       </div>
-      </div>
-      <dl class="student-details">
-       <div>
-        <dt>
-         Name
-        </dt>
-        <dd>
-         Hanis Nabihah Bt Mohd Jaini
-        </dd>
-       </div>
-       <div>
-        <dt>
-         Matric Number
-        </dt>
-        <dd>
-         A220969
-        </dd>
-       </div>
-       <div>
-        <dt>
-         Programme
-        </dt>
-        <dd>
-         Bachelor of Computer Science
-        </dd>
-       </div>
-       <div>
-        <dt>
-         University
-        </dt>
-        <dd>
-         Universiti Kebangsaan Malaysia
-        </dd>
-       </div>
-      </dl>
-     </aside>
-    </div>
-   </section>
-   <section class="sectionwhite" id="labs">
-    <div class="wrap">
-     <div class="heading">
-      <h2>
-       Laboratory Assignments
-      </h2>
-      <p>
-       Hands-on practical sessions documenting the development of Studee from its initial interface to persistent data storage.
-      </p>
-     </div>
-     <div class="grid">
-      <article class="card">
-       <div class="topline">
-        <span class="pill">
-         Lab 01
-        </span>
-        <span class="small">
-         User Interface
-        </span>
-       </div>
-       <h3>
-        User Interface
-       </h3>
-       <p>
-        Building Studee’s initial screens using Kotlin and Jetpack Compose.
-       </p>
-       <div class="video" data-video="lab1">
-        <div class="placeholder">
-         <span class="play">
-          ▷
-         </span>
-         Lab 1 Demonstration
-         <br/>
-         Video link to be added
-        </div>
-       </div>
-       <div class="reflection">
-        <h4>
-         Reflection
-        </h4>
-        <p>
-         I learned how composable functions and layouts work together. This helped me organize academic information into a clear interface.
-        </p>
-       </div>
-      </article>
-      <article class="card">
-       <div class="topline">
-        <span class="pill">
-         Lab 02
-        </span>
-        <span class="small">
-         Interaction
-        </span>
-       </div>
-       <h3>
-        Interaction
-       </h3>
-       <p>
-        Adding interactive controls, forms and state to Studee.
-       </p>
-       <div class="video" data-video="lab2">
-        <div class="placeholder">
-         <span class="play">
-          ▷
-         </span>
-         Lab 2 Demonstration
-         <br/>
-         Video link to be added
-        </div>
-       </div>
-       <div class="reflection">
-        <h4>
-         Reflection
-        </h4>
-        <p>
-         I learned how user actions update the interface through state. This helped me understand how to make forms and controls responsive.
-        </p>
-       </div>
-      </article>
-      <article class="card">
-       <div class="topline">
-        <span class="pill">
-         Lab 03
-        </span>
-        <span class="small">
-         Material Design
-        </span>
-       </div>
-       <h3>
-        Material Design
-       </h3>
-       <p>
-        Applying Material Design 3 components, typography and a consistent colour theme.
-       </p>
-       <div class="video" data-video="lab3">
-        <div class="placeholder">
-         <span class="play">
-          ▷
-         </span>
-         Lab 3 Demonstration
-         <br/>
-         Video link to be added
-        </div>
-       </div>
-       <div class="reflection">
-        <h4>
-         Reflection
-        </h4>
-        <p>
-         I learned how a consistent design system improves usability. I also became more aware of spacing, visual hierarchy and reusable components.
-        </p>
-       </div>
-      </article>
-      <article class="card">
-       <div class="topline">
-        <span class="pill">
-         Lab 04
-        </span>
-        <span class="small">
-         Navigation
-        </span>
-       </div>
-       <h3>
-        Navigation
-       </h3>
-       <p>
-        Connecting Studee screens using Jetpack Navigation and managing UI state with ViewModel.
-       </p>
-       <div class="video" data-video="lab4">
-        <div class="placeholder">
-         <span class="play">
-          ▷
-         </span>
-         Lab 4 Demonstration
-         <br/>
-         Video link to be added
-        </div>
-       </div>
-       <div class="reflection">
-        <h4>
-         Reflection
-        </h4>
-        <p>
-         I learned how to organize navigation between screens. Separating UI state from screen layouts helped me structure the application more effectively.
-        </p>
-       </div>
-      </article>
-      <article class="card">
-       <div class="topline">
-        <span class="pill">
-         Lab 05
-        </span>
-        <span class="small">
-         Room Database
-        </span>
-       </div>
-       <h3>
-        Room Database
-       </h3>
-       <p>
-        Implementing persistent local storage using Room, entities, DAOs, Repository and ViewModel.
-       </p>
-       <div class="video" data-video="lab5">
-        <div class="placeholder">
-         <span class="play">
-          ▷
-         </span>
-         Lab 5 Demonstration
-         <br/>
-         Video link to be added
-        </div>
-       </div>
-       <div class="reflection">
-        <h4>
-         Reflection
-        </h4>
-        <p>
-         I learned how Room stores and retrieves academic data. Observing database changes and checking records with Database Inspector helped me understand persistent storage.
-        </p>
-       </div>
-      </article>
-     </div>
-    </div>
-   </section>
-   <section class="sectiontint" id="projects">
-    <div class="wrap">
-     <div class="heading">
-      <h2>
-       Mobile Application Projects
-      </h2>
-      <p>
-       Developing Studee into a practical academic management application.
-      </p>
-     </div>
-     <div class="grid">
-      <article class="card">
-       <span class="pill">
-        Project 1
-       </span>
-       <h3>
-        Studee — Student Productivity App
-       </h3>
-       <div class="problem">
-        <h4>
-         Problem Statement
-        </h4>
-        <p>
-         Students often struggle to manage assignments, deadlines, class schedules and study materials across different platforms. Studee brings these academic activities together in one application.
-        </p>
-       </div>
-       <div class="video" data-video="project1">
-        <div class="placeholder">
-         <span class="play">
-          ▷
-         </span>
-         Project 1 VSR
-         <br/>
-         Video link to be added
-        </div>
-       </div>
-       <div class="reflection">
-        <h4>
-         Reflection
-        </h4>
-        <p>
-         I learned to combine Compose layouts, interaction, Material Design and navigation into a working application. This project helped me understand how to organize features and manage UI state.
-        </p>
-       </div>
-       <a aria-disabled="true" class="button" data-repo="project1">
-        View on GitHub
-       </a>
-      </article>
-      <article class="card">
-       <span class="pill">
-        Project 2
-       </span>
-       <h3>
-        Studee — Enhanced Study Management
-       </h3>
-       <div class="problem">
-        <h4>
-         Problem Statement
-        </h4>
-        <p>
-         Students need a more convenient way to retain academic information and access study materials. Studee builds on the earlier application with persistent storage and study features such as flashcards, study notes and resources.
-        </p>
-       </div>
-       <div class="video" data-video="project2">
-        <div class="placeholder">
-         <span class="play">
-          ▷
-         </span>
-         Project 2 VSR
-         <br/>
-         Video link to be added
-        </div>
-       </div>
-       <div class="reflection">
-        <h4>
-         Reflection
-        </h4>
-        <p>
-         Building on Project 1 helped me understand how persistence supports a more useful application. Developing the study features encouraged me to consider usability and the organization of academic data.
-        </p>
-       </div>
-       <a aria-disabled="true" class="button" data-repo="project2">
-        View on GitHub
-       </a>
-      </article>
-     </div>
-    </div>
-   </section>
-   <section class="sectionwhite" id="reflection">
-    <div class="narrow panel">
-     <div class="titleline">
-      <span aria-hidden="true" class="icon">
-       <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-        <path d="M3 5c4-1 7 0 9 2v14c-2-2-5-3-9-2zM21 5c-4-1-7 0-9 2v14c2-2 5-3 9-2z">
-        </path>
-       </svg>
-      </span>
-      <h2>
-       Reflection &amp; Learning Journey
-      </h2>
-     </div>
-     <p>
-      Throughout this course, I developed my understanding of Android application development, starting with basic user interfaces and progressing to interactive screens, Material Design and navigation. Implementing Room Database helped me understand how applications manage persistent data and separate responsibilities through architecture components. Developing Studee across both projects encouraged me to improve my problem-solving skills and consider the needs of students when designing features. This learning journey has motivated me to continue improving my technical skills and build more useful, reliable mobile applications.
-     </p>
-    </div>
-   </section>
-   <section class="sectiontint" id="skills">
-    <div class="wrap">
-     <div class="heading">
-      <h2>
-       Skills &amp; Tech Stack
-      </h2>
-      <p>
-       Technologies and development concepts explored through Studee.
-      </p>
-     </div>
-     <div class="chips">
-      <span class="chip">
-       Kotlin
-      </span>
-      <span class="chip">
-       Android Studio
-      </span>
-      <span class="chip">
-       Jetpack Compose
-      </span>
-      <span class="chip">
-       Material Design 3
-      </span>
-      <span class="chip">
-       Jetpack Navigation
-      </span>
-      <span class="chip">
-       ViewModel
-      </span>
-      <span class="chip">
-       Room Database
-      </span>
-      <span class="chip">
-       SQLite
-      </span>
-      <span class="chip">
-       Repository Pattern
-      </span>
-      <span class="chip">
-       Kotlin Flow
-      </span>
-      <span class="chip">
-       Git &amp; GitHub
-      </span>
-     </div>
-    </div>
-   </section>
-   <section class="sectionwhite" id="resources">
-    <div class="narrow panel">
-     <div class="titleline">
-      <span aria-hidden="true" class="icon">
-       <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
-        <path d="M3 5c4-1 7 0 9 2v14c-2-2-5-3-9-2zM21 5c-4-1-7 0-9 2v14c2-2 5-3 9-2z">
-        </path>
-       </svg>
-      </span>
-      <h2>
-       Resources &amp; Acknowledgements
-      </h2>
-     </div>
-     <h3>
-      Libraries &amp; Learning Resources
-     </h3>
-     <ul>
-      <li>
-       <a href="https://kotlinlang.org/docs/home.html">
-        Kotlin documentation
-       </a>
-       — programming language.
-      </li>
-      <li>
-       <a href="https://developer.android.com/develop/ui/compose">
-        Jetpack Compose
-       </a>
-       — declarative Android UI.
-      </li>
-      <li>
-       <a href="https://developer.android.com/develop/ui/compose/designsystems/material3">
-        Material Design 3
-       </a>
-       — UI components and theming.
-      </li>
-      <li>
-       <a href="https://developer.android.com/develop/ui/compose/navigation">
-        Jetpack Navigation
-       </a>
-       — screen navigation.
-      </li>
-      <li>
-       <a href="https://developer.android.com/topic/libraries/architecture/viewmodel">
-        ViewModel
-       </a>
-       — UI state management.
-      </li>
-      <li>
-       <a href="https://developer.android.com/training/data-storage/room">
-        Room
-       </a>
-       — persistent local storage.
-      </li>
-     </ul>
-     <h3>
-      Acknowledgement of AI Assistance
-     </h3>
-     <p>
-      ChatGPT was used to assist with brainstorming, troubleshooting, refining the portfolio content and generating its HTML layout. The final portfolio should be reviewed against my own application implementation and learning experience.
-     </p>
-    </div>
-   </section>
-  </main>
-  <footer>
-   <p>
-    © 2026 Hanis Nabihah Bt Mohd Jaini · A220969
-   </p>
-  </footer>
-  <script>
-   // Video IDs and repository URLs.
-const videos = {
-    lab1: 'gRv-Agl9GxU',
-    lab2: 'LjJbMwv8fUg',
-    lab3: 'wH9vfkG4BBU',
-    lab4: 'pyqpOPfwhrg',
-    lab5: '5Qx2x21843I',
-    project1: 'ZPVXBRvma1Q',
-    project2: ''
-};
-const repos = { project1: '', project2: '' };
-
-// Embed available demonstration videos.
-document.querySelectorAll('[data-video]').forEach(el => {
-    const id = videos[el.dataset.video];
-    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
-    const frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube.com/embed/' + id;
-    frame.title = el.dataset.video + ' demonstration';
-    frame.loading = 'lazy';
-    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    frame.allowFullscreen = true;
-    el.replaceChildren(frame);
-});
-
-// Enable repository links when supplied.
-document.querySelectorAll('[data-repo]').forEach(link => {
-    const url = repos[link.dataset.repo];
-    if (!url.startsWith('https://github.com/')) return;
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.removeAttribute('aria-disabled');
-});
-
-// Mobile navigation.
-const menu = document.getElementById('menu');
-const nav = document.getElementById('nav');
-menu.addEventListener('click', () => {
-    menu.setAttribute('aria-expanded', String(nav.classList.toggle('open')));
-});
-nav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        nav.classList.remove('open');
-        menu.setAttribute('aria-expanded', 'false');
-    });
-});
-
-// Match text-box heights without clipping content at smaller screen sizes.
-const boxes = [...document.querySelectorAll('.card .reflection, .card .problem')];
-function alignBoxes() {
-    document.documentElement.style.removeProperty('--box-height');
-    boxes.forEach(box => { box.style.height = 'auto'; box.style.alignSelf = 'start'; });
-    const height = Math.ceil(Math.max(...boxes.map(box => box.getBoundingClientRect().height)));
-    boxes.forEach(box => { box.style.height = ''; box.style.alignSelf = ''; });
-    document.documentElement.style.setProperty('--box-height', height + 'px');
-}
-window.addEventListener('resize', alignBoxes);
-window.addEventListener('load', alignBoxes);
-if (document.fonts) document.fonts.ready.then(alignBoxes);
-alignBoxes();
-
-// Highlight the section currently in view.
-const sectionLinks = [...nav.querySelectorAll('a')];
-function updateNavigation() {
-    const sections = [...document.querySelectorAll('main > section')];
-    const current = sections.filter(section => section.getBoundingClientRect().top <= 150).pop() || sections[0];
-    sectionLinks.forEach(link => {
-        if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-    });
-}
-window.addEventListener('scroll', updateNavigation, { passive: true });
-updateNavigation();
-  </script>
- </body>
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+        <title>
+            TM2213 Mobile Application Programming | Studee e-Portfolio
+        </title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+                scroll-padding-top: 85px;
+            }
+
+            body {
+                margin: 0;
+                font-family: Inter,system-ui,sans-serif;
+                color: #283047;
+                background: #f8f7fc;
+                line-height: 1.65;
+            }
+
+            a {
+                color: #6353a5;
+                text-decoration: none;
+            }
+
+            a:hover {
+                text-decoration: underline;
+            }
+
+            header {
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                background: #ffffffed;
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid #ded7ef;
+                box-shadow: 0 2px 10px #6353a509;
+            }
+
+            .navwrap {
+                max-width: 1200px;
+                margin: auto;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 12px 24px;
+                gap: 16px;
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-weight: 800;
+                color: #6353a5;
+                font-size: 18px;
+            }
+
+            .icon {
+                display: inline-grid;
+                place-items: center;
+                background: linear-gradient(135deg,#6353a5,#927ac9);
+                color: white;
+                border-radius: 15px;
+                width: 44px;
+                height: 44px;
+                flex: none;
+                box-shadow: 0 5px 12px #6353a526;
+            }
+
+            .icon svg {
+                width: 23px;
+                height: 23px;
+            }
+
+            nav {
+                display: flex;
+                gap: 24px;
+                font-size: 14px;
+                font-weight: 650;
+            }
+
+            nav a {
+                color: #41465b;
+            }
+
+            #menu {
+                display: none;
+            }
+
+            section {
+                padding: 76px 24px;
+                border-bottom: 1px solid #e3ddf0;
+            }
+
+            .wrap {
+                max-width: 1160px;
+                margin: auto;
+            }
+
+            .narrow {
+                max-width: 880px;
+                margin: auto;
+            }
+
+            .hero {
+                text-align: center;
+                padding: 85px 24px;
+                background: radial-gradient(ellipse at 80% 0%,#e8e0fa,transparent 55%),radial-gradient(ellipse at 0% 70%,#f0e9fb,transparent 55%);
+            }
+
+            h1,h2,h3,h4,p {
+                margin-top: 0;
+            }
+
+            h1 {
+                font-size: clamp(32px,5vw,50px);
+                line-height: 1.18;
+                letter-spacing: -1.6px;
+                margin: 22px 0;
+            }
+
+            h2 {
+                font-size: 30px;
+                line-height: 1.3;
+                letter-spacing: -.6px;
+                margin-bottom: 12px;
+            }
+
+            h3 {
+                font-size: 21px;
+                line-height: 1.35;
+                margin: 12px 0;
+            }
+
+            p {
+                color: #535b70;
+                margin-bottom: 16px;
+            }
+
+            .accent {
+                color: #6353a5;
+            }
+
+            .pill {
+                display: inline-block;
+                background: #eee8fa;
+                border: 1px solid #d9cdef;
+                border-radius: 99px;
+                padding: 5px 14px;
+                color: #594591;
+                font-size: 12px;
+                font-weight: 800;
+            }
+
+            .meta {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px 28px;
+                background: white;
+                border: 1px solid #ded7ef;
+                border-radius: 18px;
+                padding: 15px;
+                margin: 25px 0;
+                box-shadow: 0 5px 18px #6353a50c;
+                font-size: 14px;
+            }
+
+            .intro {
+                font-size: 17px;
+            }
+
+            .panel,.card {
+                background: white;
+                border: 1px solid #ded7ef;
+                border-radius: 26px;
+                padding: 26px;
+                box-shadow: 0 8px 24px #6353a50a;
+            }
+
+            .sdg {
+                text-align: left;
+                margin-top: 18px;
+                display: flex;
+                gap: 16px;
+                align-items: center;
+            }
+
+            .sdgmark {
+                background: #c5192d;
+                color: white;
+                border-radius: 13px;
+                padding: 14px;
+                font-weight: 800;
+                min-width: 76px;
+                text-align: center;
+            }
+
+            .sdg p {
+                margin: 0;
+            }
+
+            .heading {
+                text-align: center;
+                max-width: 680px;
+                margin: 0 auto 42px;
+            }
+
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                gap: 26px;
+            }
+
+            .card {
+                display: flex;
+                flex-direction: column;
+                transition: box-shadow .2s,border-color .2s;
+            }
+
+            .card:hover {
+                border-color: #b8a6df;
+                box-shadow: 0 12px 28px #6353a515;
+            }
+
+            .topline {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .small {
+                font-size: 12px;
+                color: #666d80;
+                font-weight: 650;
+            }
+
+            .video {
+                aspect-ratio: 16/9;
+                border-radius: 17px;
+                background: #29243b;
+                overflow: hidden;
+                position: relative;
+                margin: 12px 0 22px;
+                display: grid;
+                place-items: center;
+            }
+
+            .video iframe {
+                width: 100%;
+                height: 100%;
+                border: 0;
+                position: absolute;
+                inset: 0;
+            }
+
+            .placeholder {
+                color: #e6dff5;
+                text-align: center;
+                font-size: 13px;
+                padding: 15px;
+            }
+
+            .play {
+                display: block;
+                font-size: 28px;
+                margin-bottom: 5px;
+            }
+
+            .reflection,.problem {
+                background: #f6f2fc;
+                border: 1px solid #e2d8f2;
+                border-radius: 16px;
+                padding: 16px;
+                margin-top: auto;
+            }
+
+            .reflection h4,.problem h4 {
+                font-size: 12px;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                color: #6353a5;
+                margin: 0 0 6px;
+                border-left: 4px solid #8068bb;
+                padding-left: 9px;
+            }
+
+            .reflection p,.problem p {
+                font-size: 14px;
+                margin: 0;
+            }
+
+            .problem {
+                margin: 0 0 8px;
+            }
+
+            .button {
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+                background: linear-gradient(135deg,#6353a5,#8068bb);
+                color: white;
+                padding: 11px 18px;
+                border-radius: 14px;
+                font-size: 14px;
+                font-weight: 750;
+                margin-top: 18px;
+            }
+
+            .button[aria-disabled=true] {
+                opacity: .65;
+                cursor: not-allowed;
+            }
+
+            .sectionwhite {
+                background: #ffffffb0;
+            }
+
+            .sectiontint {
+                background: #f0ebf9;
+            }
+
+            .titleline {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                margin-bottom: 22px;
+            }
+
+            .titleline h2 {
+                margin: 0;
+                font-size: 25px;
+            }
+
+            .chips {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .chip {
+                background: white;
+                border: 1px solid #ded7ef;
+                padding: 10px 17px;
+                border-radius: 15px;
+                font-weight: 650;
+                font-size: 14px;
+                box-shadow: 0 3px 8px #6353a509;
+            }
+
+            .chip:before {
+                content: "✓";
+                color: #8068bb;
+                margin-right: 8px;
+            }
+
+            footer {
+                text-align: center;
+                padding: 22px;
+                background: linear-gradient(90deg,#e9e1f7,#f3eefb,#e9e1f7);
+                font-size: 13px;
+                font-weight: 650;
+            }
+
+            footer p {
+                margin: 0;
+            }
+
+            a:focus-visible,button:focus-visible {
+                outline: 3px solid #927ac9;
+                outline-offset: 4px;
+            }
+
+            @media (max-width:760px) {
+                .grid {
+                    grid-template-columns: 1fr;
+                }
+
+                section {
+                    padding: 48px 18px;
+                }
+
+                .hero {
+                    padding: 55px 18px;
+                }
+
+                .navwrap {
+                    padding: 10px 16px;
+                    flex-wrap: wrap;
+                }
+
+                #menu {
+                    display: block;
+                    background: white;
+                    border: 1px solid #ded7ef;
+                    border-radius: 10px;
+                    padding: 8px 12px;
+                    color: #6353a5;
+                    font-size: 20px;
+                }
+
+                nav {
+                    display: none;
+                    width: 100%;
+                    flex-direction: column;
+                    gap: 12px;
+                    padding: 10px;
+                }
+
+                nav.open {
+                    display: flex;
+                }
+
+                .panel,.card {
+                    padding: 20px;
+                }
+
+                .sdg {
+                    align-items: flex-start;
+                }
+
+                .brand {
+                    font-size: 16px;
+                }
+            }
+
+            /* Studee gradient theme and layout refinements */
+            a,a:hover,a:focus,a:active {
+                text-decoration: none;
+            }
+
+            nav a:hover,#resources a:hover {
+                color: #927ac9;
+            }
+
+            #resources a {
+                font-weight: 700;
+                transition: color .2s;
+            }
+
+            .brand,h1 .accent {
+                background: linear-gradient(100deg,#594591 5%,#8068bb 55%,#a18bd2 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
+
+            .brand .icon {
+                color: white;
+            }
+
+            .hero {
+                background: radial-gradient(ellipse at 80% 0%,#ded2f5,transparent 60%),radial-gradient(ellipse at 0% 70%,#e9dff8,transparent 60%),linear-gradient(120deg,#f8f7fc,#f2ecfb);
+            }
+
+            .sectiontint {
+                background: linear-gradient(115deg,#f1ebfa,#f8f5fd,#eee7f8);
+            }
+
+            .problem {
+                background: linear-gradient(110deg,#f1ebfa,#fff,#f4effc);
+            }
+
+            .reflection {
+                background: linear-gradient(120deg,#f4effb,#faf8fd);
+            }
+
+            .icon {
+                background: linear-gradient(135deg,#6353a5,#a18bd2);
+            }
+
+            #labs .grid {
+                grid-template-columns: repeat(3,minmax(0,1fr));
+                gap: 24px;
+            }
+
+            #labs .card {
+                padding: 22px;
+            }
+
+            .button {
+                display: flex;
+                width: 100%;
+                background: #f3eefb;
+                color: #6353a5;
+                border: 1px solid #cdbde9;
+                border-radius: 12px;
+                padding: 10px 16px;
+                font-size: 13px;
+                box-shadow: 0 2px 5px #6353a510;
+                transition: background .2s,border-color .2s;
+            }
+
+            .button:hover {
+                background: #e9dff8;
+                border-color: #a18bd2;
+            }
+
+            .button[aria-disabled=true] {
+                opacity: 1;
+                cursor: not-allowed;
+            }
+
+            footer {
+                background: linear-gradient(90deg,#e5daf6,#f2eafa,#e5daf6);
+                padding: 18px 12px;
+            }
+
+            footer p {
+                white-space: nowrap;
+                font-size: clamp(9px,2.5vw,13px);
+            }
+
+            @media (max-width:1000px) {
+                #labs .grid {
+                    grid-template-columns: repeat(2,minmax(0,1fr));
+                }
+            }
+
+            @media (max-width:640px) {
+                #labs .grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* Home layout */
+            .hero {
+                padding: 64px 24px 76px;
+                text-align: left;
+            }
+
+            .hero-grid {
+                max-width: 1160px;
+                margin: auto;
+                display: grid;
+                grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+                gap: 64px;
+                align-items: center;
+            }
+
+            .hero-copy h1 {
+                font-size: clamp(40px,5.4vw,76px);
+                line-height: 1.12;
+                letter-spacing: -2px;
+                margin: 24px 0;
+            }
+
+            .hero-copy .intro {
+                font-size: 18px;
+                line-height: 1.8;
+            }
+
+            .student-card {
+                padding: 28px;
+                box-shadow: 0 14px 40px #6353a512;
+            }
+
+            .student-card h2 {
+                font-size: 23px;
+                color: #6353a5;
+                margin-bottom: 18px;
+            }
+
+            .student-details {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0 18px;
+                margin: 0;
+            }
+
+            .student-details div {
+                border-bottom: 1px solid #e3ddf0;
+                padding: 11px 0;
+                min-width: 0;
+            }
+
+            .student-details div:nth-child(1),.student-details div:nth-child(3),.student-details div:nth-child(4) {
+                grid-column: 1/-1;
+            }
+
+            .student-details dt {
+                font-size: 11px;
+                font-weight: 750;
+                letter-spacing: .7px;
+                text-transform: uppercase;
+                color: #666d80;
+            }
+
+            .student-details dd {
+                margin: 4px 0 0;
+                font-size: 14px;
+                font-weight: 700;
+                overflow-wrap: anywhere;
+            }
+
+            @media (max-width:850px) {
+                .hero-grid {
+                    grid-template-columns: 1fr;
+                    gap: 30px;
+                }
+
+                .hero-copy h1 {
+                    font-size: clamp(36px,8vw,58px);
+                }
+
+                .hero {
+                    padding: 48px 18px;
+                }
+
+                .student-card {
+                    padding: 22px;
+                }
+            }
+
+            @media (max-width:380px) {
+                .student-details {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* Student profile */
+            .hero-grid {
+                grid-template-columns: minmax(0,1.5fr) minmax(0,1fr);
+                gap: 48px;
+            }
+
+            .hero-copy h1 {
+                font-size: clamp(32px,4vw,50px);
+                letter-spacing: -1.6px;
+            }
+
+            .hero-copy .meta {
+                justify-content: flex-start;
+            }
+
+            .student-head {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                padding-bottom: 22px;
+                border-bottom: 1px solid #e3ddf0;
+            }
+
+            .student-head h2 {
+                margin: 0 0 4px;
+                font-size: 21px;
+            }
+
+            .student-head p {
+                margin: 0;
+                font-size: 13px;
+            }
+
+            .student-details {
+                display: block;
+            }
+
+            .student-details div {
+                padding: 15px 0;
+            }
+
+            .student-details div:last-child {
+                border-bottom: 0;
+                padding-bottom: 0;
+            }
+
+            .student-details dd {
+                font-size: 15px;
+            }
+
+            @media (max-width:850px) {
+                .hero-grid {
+                    grid-template-columns: 1fr;
+                    gap: 30px;
+                }
+
+                .hero-copy h1 {
+                    font-size: clamp(32px,7vw,50px);
+                }
+            }
+
+            /* Aligned card rows: shared tracks keep headings, videos and text boxes aligned. */
+            .student-head {
+                padding-bottom: 16px;
+            }
+
+            #labs .card, #projects .card {
+                display: grid;
+                grid-template-rows: subgrid;
+                gap: 12px;
+            }
+
+            #labs .card {
+                grid-row: span 5;
+            }
+
+            #projects .card {
+                grid-row: span 6;
+            }
+
+            #labs .card > *, #projects .card > * {
+                margin: 0;
+                min-width: 0;
+            }
+
+            #labs .card .reflection, #projects .card .reflection, #projects .card .problem {
+                min-height: var(--box-height, 0px);
+                height: 100%;
+            }
+
+            #labs .card .video, #projects .card .video {
+                align-self: start;
+                width: 100%;
+            }
+
+            #projects .card > .pill {
+                justify-self: start;
+                align-self: center;
+            }
+
+            @media (max-width: 760px) {
+                #projects .card {
+                    grid-row: auto;
+                    grid-template-rows: auto;
+                }
+            }
+
+            @media (max-width: 640px) {
+                #labs .card {
+                    grid-row: auto;
+                    grid-template-rows: auto;
+                }
+            }
+
+            /* SDG 4: shared container style with course information */
+            .hero-copy .meta.sdg {
+                flex-wrap: nowrap;
+                align-items: flex-start;
+                gap: 16px;
+                margin: 0;
+            }
+
+            .sdgmark {
+                background: #eae2f6;
+                color: #6353a5;
+                min-width: 48px;
+                padding: 10px;
+                display: grid;
+                place-items: center;
+                flex-shrink: 0;
+            }
+
+            .sdg-label {
+                display: block;
+                font-size: 10px;
+                letter-spacing: .6px;
+                font-weight: 750;
+                color: #8068bb;
+            }
+
+            .sdg strong {
+                display: block;
+                color: #6353a5;
+                font-size: 18px;
+                margin-bottom: 5px;
+            }
+
+            /* Design tokens */
+            :root {
+                --ink: #28243d;
+                --muted: #605c73;
+                --accent: #6650a4;
+                --line: #e4ddef;
+                --surface: #ffffff;
+                --shadow: 0 12px 32px rgba(65, 43, 105, .07);
+            }
+
+            /* Modern academic styling */
+            body {
+                color: var(--ink);
+                background: #faf9fd;
+            }
+
+            p {
+                color: var(--muted);
+            }
+
+            header {
+                background: #ffffffed;
+                border-color: var(--line);
+            }
+
+            .navwrap {
+                min-height: 76px;
+            }
+
+            nav a {
+                padding: 7px 10px;
+                border-radius: 9px;
+            }
+
+            nav a:hover, nav a[aria-current="location"] {
+                background: #eee8f8;
+                color: var(--accent);
+            }
+
+            nav {
+                gap: 8px;
+            }
+
+            .hero {
+                background: radial-gradient(ellipse at 90% 15%, #e5d9f6, transparent 55%), linear-gradient(135deg, #faf8ff, #f1ebfa);
+                padding: 84px 24px;
+            }
+
+            .hero-grid {
+                gap: 48px;
+            }
+
+            .hero-copy h1 {
+                font-size: clamp(34px, 4.3vw, 56px);
+                line-height: 1.2;
+                letter-spacing: -1.9px;
+            }
+
+            .hero-copy h1 .accent {
+                display: block;
+                padding-bottom: 0.12em;
+            }
+
+            .hero-copy .intro {
+                font-size: 16px;
+                line-height: 1.8;
+            }
+
+            .pill {
+                background: #eee8f8;
+                border-color: #e1d7f0;
+                color: var(--accent);
+                letter-spacing: .3px;
+            }
+
+            .meta, .panel, .card {
+                border-color: var(--line);
+                box-shadow: var(--shadow);
+            }
+
+            .hero-copy .meta {
+                border-radius: 16px;
+                padding: 17px 20px;
+            }
+
+            .hero-copy .meta.sdg {
+                align-items: center;
+            }
+
+            .student-card {
+                position: relative;
+                overflow: hidden;
+                padding: 30px;
+                border-radius: 24px;
+                background: white;
+            }
+
+            .student-card::before {
+                content: "";
+                position: absolute;
+                inset: 0 0 auto;
+                height: 5px;
+                background: linear-gradient(90deg, #7055b2, #c2a9e4);
+            }
+
+            .student-head {
+                padding-bottom: 18px;
+            }
+
+            .student-head h2 {
+                font-size: 24px;
+            }
+
+            .student-details dt {
+                color: #777087;
+                font-size: 11px;
+                letter-spacing: 1px;
+            }
+
+            .student-details dd {
+                font-size: 16px;
+                color: var(--ink);
+            }
+
+            section {
+                padding: 76px 24px;
+            }
+
+            .heading {
+                margin-bottom: 36px;
+            }
+
+            .heading h2 {
+                font-size: clamp(26px, 3vw, 34px);
+                letter-spacing: -.8px;
+            }
+
+            .heading::before {
+                content: "";
+                display: block;
+                width: 34px;
+                height: 4px;
+                border-radius: 8px;
+                background: #927ac9;
+                margin: 0 auto 16px;
+            }
+
+            .card {
+                border-radius: 22px;
+                background: white;
+            }
+
+            #labs .card, #projects .card {
+                gap: 15px;
+                padding: 24px;
+            }
+
+            .card h3 {
+                font-size: 20px;
+                letter-spacing: -.35px;
+            }
+
+            .card > p {
+                font-size: 14px;
+            }
+
+            .video {
+                border-radius: 13px;
+                background: #332b48;
+            }
+
+            .reflection, .problem {
+                background: #f6f2fb;
+                border-color: #e8dff3;
+                border-radius: 13px;
+                padding: 16px;
+            }
+
+            .reflection h4, .problem h4 {
+                letter-spacing: .7px;
+            }
+
+            .button {
+                border-radius: 11px;
+                padding: 12px 16px;
+            }
+
+            .button:not([aria-disabled="true"]):hover {
+                background: #e6dcf5;
+            }
+
+            .sectiontint {
+                background: linear-gradient(120deg, #f1ecf9, #faf8fd);
+            }
+
+            .chip {
+                border-radius: 12px;
+                padding: 11px 18px;
+            }
+
+            #reflection .panel, #resources .panel {
+                padding: 32px;
+            }
+
+            footer {
+                border-top: 1px solid var(--line);
+            }
+
+            @media (max-width: 850px) {
+                .hero {
+                    padding: 48px 18px;
+                }
+
+                .hero-grid {
+                    gap: 28px;
+                }
+
+                .student-card {
+                    padding: 24px;
+                }
+            }
+
+            @media (max-width: 760px) {
+                section {
+                    padding: 48px 18px;
+                }
+
+                #labs .card, #projects .card {
+                    padding: 20px;
+                }
+
+                #reflection .panel, #resources .panel {
+                    padding: 22px;
+                }
+
+                .hero-copy .meta {
+                    padding: 14px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="navwrap">
+                <a class="brand" href="#home">
+                    <span aria-hidden="true" class="icon">
+                        <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+                            <path d="M3 5c4-1 7 0 9 2v14c-2-2-5-3-9-2zM21 5c-4-1-7 0-9 2v14c2-2 5-3 9-2z">
+                            </path>
+                        </svg>
+                    </span>
+                    TM2213 e-Portfolio
+                </a>
+                <button aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" id="menu">
+                    ☰
+                </button>
+                <nav aria-label="Main navigation" id="nav">
+                    <a href="#home">
+                        Home
+                    </a>
+                    <a href="#labs">
+                        Labs
+                    </a>
+                    <a href="#projects">
+                        Projects
+                    </a>
+                    <a href="#reflection">
+                        Reflection
+                    </a>
+                    <a href="#skills">
+                        Skills
+                    </a>
+                    <a href="#resources">
+                        Resources
+                    </a>
+                </nav>
+            </div>
+        </header>
+        <main>
+            <section class="hero" id="home">
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <span class="pill">
+                            Mobile Application Programming Portfolio
+                        </span>
+                        <h1>
+                            TM2213
+                            <span class="accent">
+                                Mobile Application Programming
+                            </span>
+                        </h1>
+                        <p class="intro">
+                            Welcome to my e-Portfolio. This space documents my learning journey in Android development through laboratory activities and the development of Studee, an application designed to help students organize their academic lives.
+                        </p>
+                        <div class="meta">
+                            <span>
+                                <b class="accent">
+                                    Instructor:
+                                </b>
+                                Dr. Rimaniza Zainal Abidin
+                            </span>
+                            <span>
+                                <b class="accent">
+                                    Course Code:
+                                </b>
+                                TM2213
+                            </span>
+                        </div>
+                        <div class="meta sdg">
+                            <div class="sdgmark">
+                                <svg fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="30">
+                                    <path d="m2 10 10-5 10 5-10 5-10-5zM6 12v5c4 3 8 3 12 0v-5M22 10v6">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <span class="sdg-label">
+                                    SUSTAINABLE DEVELOPMENT GOAL 04
+                                </span>
+                                <strong>
+                                    Quality Education
+                                </strong>
+                                <p>
+                                    Studee supports quality education by helping students manage academic responsibilities and develop more organized study habits.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <aside aria-label="Student profile" class="panel student-card">
+                        <div class="student-head">
+                            <div>
+                                <h2>
+                                    Student Profile
+                                </h2>
+                                <p>
+                                    UKM · 2026
+                                </p>
+                            </div>
+                        </div>
+                        <dl class="student-details">
+                            <div>
+                                <dt>
+                                    Name
+                                </dt>
+                                <dd>
+                                    Hanis Nabihah Bt Mohd Jaini
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>
+                                    Matric Number
+                                </dt>
+                                <dd>
+                                    A220969
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>
+                                    Programme
+                                </dt>
+                                <dd>
+                                    Bachelor of Computer Science
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>
+                                    University
+                                </dt>
+                                <dd>
+                                    Universiti Kebangsaan Malaysia
+                                </dd>
+                            </div>
+                        </dl>
+                    </aside>
+                </div>
+            </section>
+            <section class="sectionwhite" id="labs">
+                <div class="wrap">
+                    <div class="heading">
+                        <h2>
+                            Laboratory Assignments
+                        </h2>
+                        <p>
+                            Hands-on practical sessions documenting the development of Studee from its initial interface to persistent data storage.
+                        </p>
+                    </div>
+                    <div class="grid">
+                        <article class="card">
+                            <div class="topline">
+                                <span class="pill">
+                                    Lab 01
+                                </span>
+                                <span class="small">
+                                    User Interface
+                                </span>
+                            </div>
+                            <h3>
+                                User Interface
+                            </h3>
+                            <p>
+                                Building Studee’s initial screens using Kotlin and Jetpack Compose.
+                            </p>
+                            <div class="video" data-video="lab1">
+                                <div class="placeholder">
+                                    <span class="play">
+                                        ▷
+                                    </span>
+                                    Lab 1 Demonstration
+                                    <br/>
+                                    Video link to be added
+                                </div>
+                            </div>
+                            <div class="reflection">
+                                <h4>
+                                    Reflection
+                                </h4>
+                                <p>
+                                    I learned how composable functions and layouts work together. This helped me organize academic information into a clear interface.
+                                </p>
+                            </div>
+                        </article>
+                        <article class="card">
+                            <div class="topline">
+                                <span class="pill">
+                                    Lab 02
+                                </span>
+                                <span class="small">
+                                    Interaction
+                                </span>
+                            </div>
+                            <h3>
+                                Interaction
+                            </h3>
+                            <p>
+                                Adding interactive controls, forms and state to Studee.
+                            </p>
+                            <div class="video" data-video="lab2">
+                                <div class="placeholder">
+                                    <span class="play">
+                                        ▷
+                                    </span>
+                                    Lab 2 Demonstration
+                                    <br/>
+                                    Video link to be added
+                                </div>
+                            </div>
+                            <div class="reflection">
+                                <h4>
+                                    Reflection
+                                </h4>
+                                <p>
+                                    I learned how user actions update the interface through state. This helped me understand how to make forms and controls responsive.
+                                </p>
+                            </div>
+                        </article>
+                        <article class="card">
+                            <div class="topline">
+                                <span class="pill">
+                                    Lab 03
+                                </span>
+                                <span class="small">
+                                    Material Design
+                                </span>
+                            </div>
+                            <h3>
+                                Material Design
+                            </h3>
+                            <p>
+                                Applying Material Design 3 components, typography and a consistent colour theme.
+                            </p>
+                            <div class="video" data-video="lab3">
+                                <div class="placeholder">
+                                    <span class="play">
+                                        ▷
+                                    </span>
+                                    Lab 3 Demonstration
+                                    <br/>
+                                    Video link to be added
+                                </div>
+                            </div>
+                            <div class="reflection">
+                                <h4>
+                                    Reflection
+                                </h4>
+                                <p>
+                                    I learned how a consistent design system improves usability. I also became more aware of spacing, visual hierarchy and reusable components.
+                                </p>
+                            </div>
+                        </article>
+                        <article class="card">
+                            <div class="topline">
+                                <span class="pill">
+                                    Lab 04
+                                </span>
+                                <span class="small">
+                                    Navigation
+                                </span>
+                            </div>
+                            <h3>
+                                Navigation
+                            </h3>
+                            <p>
+                                Connecting Studee screens using Jetpack Navigation and managing UI state with ViewModel.
+                            </p>
+                            <div class="video" data-video="lab4">
+                                <div class="placeholder">
+                                    <span class="play">
+                                        ▷
+                                    </span>
+                                    Lab 4 Demonstration
+                                    <br/>
+                                    Video link to be added
+                                </div>
+                            </div>
+                            <div class="reflection">
+                                <h4>
+                                    Reflection
+                                </h4>
+                                <p>
+                                    I learned how to organize navigation between screens. Separating UI state from screen layouts helped me structure the application more effectively.
+                                </p>
+                            </div>
+                        </article>
+                        <article class="card">
+                            <div class="topline">
+                                <span class="pill">
+                                    Lab 05
+                                </span>
+                                <span class="small">
+                                    Room Database
+                                </span>
+                            </div>
+                            <h3>
+                                Room Database
+                            </h3>
+                            <p>
+                                Implementing persistent local storage using Room, entities, DAOs, Repository and ViewModel.
+                            </p>
+                            <div class="video" data-video="lab5">
+                                <div class="placeholder">
+                                    <span class="play">
+                                        ▷
+                                    </span>
+                                    Lab 5 Demonstration
+                                    <br/>
+                                    Video link to be added
+                                </div>
+                            </div>
+                            <div class="reflection">
+                                <h4>
+                                    Reflection
+                                </h4>
+                                <p>
+                                    I learned how Room stores and retrieves academic data. Observing database changes and checking records with Database Inspector helped me understand persistent storage.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <section class="sectiontint" id="projects">
+                <div class="wrap">
+                    <div class="heading">
+                        <h2>
+                            Mobile Application Projects
+                        </h2>
+                        <p>
+                            Developing Studee into a practical academic management application.
+                        </p>
+                    </div>
+                    <div class="grid">
+                        <article class="card">
+                            <span class="pill">
+                                Project 1
+                            </span>
+                            <h3>
+                                Studee — Student Productivity App
+                            </h3>
+                            <div class="problem">
+                                <h4>
+                                    Problem Statement
+                                </h4>
+                                <p>
+                                    Students often struggle to manage assignments, deadlines, class schedules and study materials across different platforms. Studee brings these academic activities together in one application.
+                                </p>
+                            </div>
+                            <div class="video" data-video="project1">
+                                <div class="placeholder">
+                                    <span class="play">
+                                        ▷
+                                    </span>
+                                    Project 1 VSR
+                                    <br/>
+                                    Video link to be added
+                                </div>
+                            </div>
+                            <div class="reflection">
+                                <h4>
+                                    Reflection
+                                </h4>
+                                <p>
+                                    I learned to combine Compose layouts, interaction, Material Design and navigation into a working application. This project helped me understand how to organize features and manage UI state.
+                                </p>
+                            </div>
+                            <a aria-disabled="true" class="button" data-repo="project1">
+                                View on GitHub
+                            </a>
+                        </article>
+                        <article class="card">
+                            <span class="pill">
+                                Project 2
+                            </span>
+                            <h3>
+                                Studee — Enhanced Study Management
+                            </h3>
+                            <div class="problem">
+                                <h4>
+                                    Problem Statement
+                                </h4>
+                                <p>
+                                    Students need a more convenient way to retain academic information and access study materials. Studee builds on the earlier application with persistent storage and study features such as flashcards, study notes and resources.
+                                </p>
+                            </div>
+                            <div class="video" data-video="project2">
+                                <div class="placeholder">
+                                    <span class="play">
+                                        ▷
+                                    </span>
+                                    Project 2 VSR
+                                    <br/>
+                                    Video link to be added
+                                </div>
+                            </div>
+                            <div class="reflection">
+                                <h4>
+                                    Reflection
+                                </h4>
+                                <p>
+                                    Building on Project 1 helped me understand how persistence supports a more useful application. Developing the study features encouraged me to consider usability and the organization of academic data.
+                                </p>
+                            </div>
+                            <a aria-disabled="true" class="button" data-repo="project2">
+                                View on GitHub
+                            </a>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <section class="sectionwhite" id="reflection">
+                <div class="narrow panel">
+                    <div class="titleline">
+                        <span aria-hidden="true" class="icon">
+                            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+                                <path d="M3 5c4-1 7 0 9 2v14c-2-2-5-3-9-2zM21 5c-4-1-7 0-9 2v14c2-2 5-3 9-2z">
+                                </path>
+                            </svg>
+                        </span>
+                        <h2>
+                            Reflection &amp; Learning Journey
+                        </h2>
+                    </div>
+                    <p>
+                        Throughout this course, I developed my understanding of Android application development, starting with basic user interfaces and progressing to interactive screens, Material Design and navigation. Implementing Room Database helped me understand how applications manage persistent data and separate responsibilities through architecture components. Developing Studee across both projects encouraged me to improve my problem-solving skills and consider the needs of students when designing features. This learning journey has motivated me to continue improving my technical skills and build more useful, reliable mobile applications.
+                    </p>
+                </div>
+            </section>
+            <section class="sectiontint" id="skills">
+                <div class="wrap">
+                    <div class="heading">
+                        <h2>
+                            Skills &amp; Tech Stack
+                        </h2>
+                        <p>
+                            Technologies and development concepts explored through Studee.
+                        </p>
+                    </div>
+                    <div class="chips">
+                        <span class="chip">
+                            Kotlin
+                        </span>
+                        <span class="chip">
+                            Android Studio
+                        </span>
+                        <span class="chip">
+                            Jetpack Compose
+                        </span>
+                        <span class="chip">
+                            Material Design 3
+                        </span>
+                        <span class="chip">
+                            Jetpack Navigation
+                        </span>
+                        <span class="chip">
+                            ViewModel
+                        </span>
+                        <span class="chip">
+                            Room Database
+                        </span>
+                        <span class="chip">
+                            SQLite
+                        </span>
+                        <span class="chip">
+                            Repository Pattern
+                        </span>
+                        <span class="chip">
+                            Kotlin Flow
+                        </span>
+                        <span class="chip">
+                            Git &amp; GitHub
+                        </span>
+                    </div>
+                </div>
+            </section>
+            <section class="sectionwhite" id="resources">
+                <div class="narrow panel">
+                    <div class="titleline">
+                        <span aria-hidden="true" class="icon">
+                            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+                                <path d="M3 5c4-1 7 0 9 2v14c-2-2-5-3-9-2zM21 5c-4-1-7 0-9 2v14c2-2 5-3 9-2z">
+                                </path>
+                            </svg>
+                        </span>
+                        <h2>
+                            Resources &amp; Acknowledgements
+                        </h2>
+                    </div>
+                    <h3>
+                        Libraries &amp; Learning Resources
+                    </h3>
+                    <ul>
+                        <li>
+                            <a href="https://kotlinlang.org/docs/home.html">
+                                Kotlin documentation
+                            </a>
+                            — programming language.
+                        </li>
+                        <li>
+                            <a href="https://developer.android.com/develop/ui/compose">
+                                Jetpack Compose
+                            </a>
+                            — declarative Android UI.
+                        </li>
+                        <li>
+                            <a href="https://developer.android.com/develop/ui/compose/designsystems/material3">
+                                Material Design 3
+                            </a>
+                            — UI components and theming.
+                        </li>
+                        <li>
+                            <a href="https://developer.android.com/develop/ui/compose/navigation">
+                                Jetpack Navigation
+                            </a>
+                            — screen navigation.
+                        </li>
+                        <li>
+                            <a href="https://developer.android.com/topic/libraries/architecture/viewmodel">
+                                ViewModel
+                            </a>
+                            — UI state management.
+                        </li>
+                        <li>
+                            <a href="https://developer.android.com/training/data-storage/room">
+                                Room
+                            </a>
+                            — persistent local storage.
+                        </li>
+                    </ul>
+                    <h3>
+                        Acknowledgement of AI Assistance
+                    </h3>
+                    <p>
+                        ChatGPT was used to assist with brainstorming, troubleshooting, refining the portfolio content and generating its HTML layout. The final portfolio should be reviewed against my own application implementation and learning experience.
+                    </p>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <p>
+                © 2026 Hanis Nabihah Bt Mohd Jaini · A220969
+            </p>
+        </footer>
+        <script>
+            // 1. Video IDs and repository URLs.
+            const projectVideo = 'ZPVXBRvma1Q';
+            const videos = {
+                lab1: 'gRv-Agl9GxU',
+                lab2: 'LjJbMwv8fUg',
+                lab3: 'wH9vfkG4BBU',
+                lab4: 'pyqpOPfwhrg',
+                lab5: '5Qx2x21843I',
+                project1: projectVideo,
+                project2: projectVideo
+            };
+            // Enter the shared GitHub repository URL here.
+            const projectRepo = '';
+            const repos = {
+                project1: projectRepo,
+                project2: projectRepo
+            };
+
+            // 2. Embed available demonstration videos.
+            document.querySelectorAll('[data-video]').forEach(el => {
+                const id = videos[el.dataset.video];
+                if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+                const frame = document.createElement('iframe');
+                frame.src = 'https://www.youtube.com/embed/' + id;
+                frame.title = el.dataset.video + ' demonstration';
+                frame.loading = 'lazy';
+                frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                frame.allowFullscreen = true;
+                el.replaceChildren(frame);
+            });
+
+            // 3. Enable repository links when supplied.
+            document.querySelectorAll('[data-repo]').forEach(link => {
+                const url = repos[link.dataset.repo];
+                if (!url.startsWith('https://github.com/')) return;
+                link.href = url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.removeAttribute('aria-disabled');
+            });
+
+            // 4. Mobile navigation.
+            const menu = document.getElementById('menu');
+            const nav = document.getElementById('nav');
+            menu.addEventListener('click', () => {
+                menu.setAttribute('aria-expanded', String(nav.classList.toggle('open')));
+            });
+            nav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('open');
+                    menu.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // 5. Match text-box heights without clipping content at smaller screen sizes.
+            const boxes = [...document.querySelectorAll('.card .reflection, .card .problem')];
+            function alignBoxes() {
+                document.documentElement.style.removeProperty('--box-height');
+                boxes.forEach(box => {
+                    box.style.height = 'auto';
+                    box.style.alignSelf = 'start';
+                });
+                const height = Math.ceil(Math.max(...boxes.map(box => box.getBoundingClientRect().height)));
+                boxes.forEach(box => {
+                    box.style.height = '';
+                    box.style.alignSelf = '';
+                });
+                document.documentElement.style.setProperty('--box-height', height + 'px');
+            }
+            window.addEventListener('resize', alignBoxes);
+            window.addEventListener('load', alignBoxes);
+            if (document.fonts) document.fonts.ready.then(alignBoxes);
+            alignBoxes();
+
+            // 6. Highlight the section currently in view.
+            const sectionLinks = [...nav.querySelectorAll('a')];
+            function updateNavigation() {
+                const sections = [...document.querySelectorAll('main > section')];
+                const current = sections.filter(section => section.getBoundingClientRect().top <= 150).pop() || sections[0];
+                sectionLinks.forEach(link => {
+                    if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+                    else link.removeAttribute('aria-current');
+                });
+            }
+            window.addEventListener('scroll', updateNavigation, { passive: true });
+            updateNavigation();
+        </script>
+    </body>
 </html>
